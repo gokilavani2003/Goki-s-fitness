@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Goki Fitness</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins;}
+body{background:#000;color:#fff;scroll-behavior:smooth}
+
+/* NAV */
+nav{
+display:flex;
+justify-content:space-between;
+padding:20px 50px;
+position:fixed;
+width:100%;
+background:rgba(0,0,0,0.7);
+z-index:10;
+}
+
+nav ul{display:flex;gap:20px;list-style:none;}
+nav ul li{cursor:pointer;transition:0.3s;}
+nav ul li:hover{color:gold}
+
+/* HERO */
+.hero{height:100vh;position:relative;overflow:hidden;}
+
+.hero video{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.hero::after{
+content:"";
+position:absolute;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.6);
+z-index:1; /* 🔥 keep behind logo */
+}
+/* LOGO */
+.hero-logo{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+width:280px;
+z-index:3;
+pointer-events:none;
+animation: pulseGlow 2.5s infinite ease-in-out;
+}
+
+.hero-logo img{
+width:100%;
+filter: brightness(1.2) contrast(1.2);
+}
+
+/* 🔥 FIRE GLOW EFFECT */
+.hero-logo::before{
+content:"";
+position:absolute;
+top:-20px;
+left:-20px;
+right:-20px;
+bottom:-20px;
+border-radius:50%;
+background: radial-gradient(circle, rgba(255,140,0,0.6), transparent 70%);
+filter: blur(25px);
+z-index:-1;
+animation: fireGlow 2s infinite alternate;
+}
+
+/* ✨ PULSE */
+@keyframes pulseGlow{
+0%{ transform:translate(-50%,-50%) scale(1); }
+50%{ transform:translate(-50%,-50%) scale(1.08); }
+100%{ transform:translate(-50%,-50%) scale(1); }
+}
+
+/* 🔥 FIRE ANIMATION */
+@keyframes fireGlow{
+0%{ opacity:0.6; transform:scale(1); }
+100%{ opacity:1; transform:scale(1.2); }
+}
+
+.hero-logo img{
+width:100%;
+filter:drop-shadow(0 0 15px gold);
+}
+/* ROTATING CIRCLE */
+.circle{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+width:320px;
+height:320px;
+border-radius:50%;
+z-index:2;
+}
+
+/* OUTER RING */
+.circle::before{
+content:"";
+position:absolute;
+width:100%;
+height:100%;
+border:2px dashed rgba(255,140,0,0.7);
+border-radius:50%;
+animation: rotate 12s linear infinite;
+}
+
+/* INNER RING */
+.circle::after{
+content:"";
+position:absolute;
+top:20px;
+left:20px;
+right:20px;
+bottom:20px;
+border:2px dotted rgba(255,215,0,0.8);
+border-radius:50%;
+animation: rotateReverse 8s linear infinite;
+}
+
+@keyframes rotate{
+from{ transform:rotate(0deg); }
+to{ transform:rotate(360deg); }
+}
+
+@keyframes rotateReverse{
+from{ transform:rotate(360deg); }
+to{ transform:rotate(0deg); }
+}
+
+@keyframes spin{
+100%{transform:translate(-50%,-50%) rotate(360deg);}
+}
+
+/* PLAY BUTTON */
+.play-btn{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+font-size:30px;
+color:#000;
+background:linear-gradient(45deg,#ff8c00,#ffd700);
+padding:18px 22px;
+border-radius:50%;
+cursor:pointer;
+z-index:4;
+box-shadow:0 0 20px rgba(255,140,0,0.8);
+transition:0.3s;
+}
+
+/* 🔥 HOVER EFFECT */
+.play-btn:hover{
+transform:translate(-50%,-50%) scale(1.15);
+box-shadow:0 0 40px rgba(255,140,0,1);
+}
+
+/* HERO TEXT */
+.hero-content{
+position:absolute;
+bottom:100px;
+left:50px;
+z-index:2;
+animation:fadeUp 1.5s ease;
+}
+
+.hero-content span{color:gold;}
+
+@keyframes fadeUp{
+from{opacity:0;transform:translateY(50px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+/* GALLERY */
+.gallery{
+padding:80px 20px;
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.gallery img{
+width:200px;
+height:250px;
+object-fit:cover;
+transition:0.4s;
+}
+
+.gallery img:hover{
+transform:scale(1.1);
+box-shadow:0 0 20px gold;
+}
+
+/* VIDEOS */
+.videos{
+padding:80px 20px;
+text-align:center;
+}
+
+.videos video{
+width:300px;
+margin:10px;
+border:2px solid gold;
+}
+
+/* CONTACT */
+.contact{
+padding:80px 20px;
+text-align:center;
+}
+
+.contact input,.contact textarea{
+width:300px;
+padding:10px;
+margin:10px;
+border:none;
+}
+
+.contact-details{
+margin-top:20px;
+color:gold;
+}
+
+/* BUTTON */
+button{
+padding:10px 20px;
+background:gold;
+border:none;
+cursor:pointer;
+}
+body{
+background:black;
+color:white;
+font-family:Arial, sans-serif;
+}
+
+h1,h2,h3{
+color:#ffd700;
+}
+
+button{
+background:linear-gradient(45deg,#ff8c00,#ffd700);
+color:black;
+border:none;
+padding:10px 20px;
+cursor:pointer;
+}
+.about{
+padding:80px 10%;
+background:#000;
+color:#fff;
+}
+
+.about-container{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:50px;
+flex-wrap:wrap;
+}
+
+.about-image img{
+width:400px;
+border-radius:20px;
+box-shadow:0 0 30px rgba(255,215,0,0.3);
+transition:0.5s;
+}
+
+.about-image img:hover{
+transform:scale(1.05);
+box-shadow:0 0 50px gold;
+}
+
+.about-content{
+max-width:500px;
+}
+
+.about-content h3{
+font-size:28px;
+color:gold;
+margin-bottom:15px;
+}
+
+.about-content p{
+margin-bottom:15px;
+line-height:1.6;
+color:#ccc;
+}
+
+.about-content ul{
+list-style:none;
+padding:0;
+}
+
+.about-content ul li{
+margin-bottom:10px;
+color:#ddd;
+}
+
+/* Animation */
+.about{
+animation:fadeUp 1.5s ease;
+}
+
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translateY(50px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+.hero-content{
+position:relative;
+z-index:5;
+}
+.about-hero{
+position:absolute;
+left:8%;
+top:40%;
+transform:translateY(-50%);
+max-width:600px; /* 🔥 increased width */
+z-index:4;
+color:#fff;
+}
+
+.about-hero p{
+font-size:18px;
+line-height:1.5;
+color:#ddd;
+white-space:normal; /* ensures proper wrapping */
+}
+.about-hero p{
+white-space:nowrap;
+}
+/* STATS SECTION */
+.stats{
+  padding:100px 10%;
+  background:#000;
+  text-align:left;
+}
+
+.stats h2{
+  font-size:40px;
+  margin-bottom:40px;
+  color:#ff8c00;
+}
+
+.stats-container{
+  display:flex;
+  gap:25px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+/* CARD */
+.stat-box{
+  flex:1 1 220px;
+  padding:40px;
+  border-radius:10px;
+  background:linear-gradient(135deg,#ffb347,#ff5e62);
+  color:#000;
+  transition:0.4s;
+}
+
+/* HOVER EFFECT 🔥 */
+.stat-box:hover{
+  transform:translateY(-10px) scale(1.05);
+  box-shadow:0 0 30px rgba(255,140,0,0.8);
+}
+
+.stat-box h3{
+  font-size:20px;
+  margin-bottom:10px;
+}
+
+.stat-box p{
+  font-size:18px;
+  margin-bottom:20px;
+}
+
+.stat-box h1{
+  font-size:45px;
+}
+/* OFFERS SECTION */
+.offers{
+  padding:100px 10%;
+  background:#000;
+  text-align:center;
+}
+
+.offers h2{
+  font-size:40px;
+  color:#ff8c00;
+  margin-bottom:50px;
+}
+
+.offers-container{
+  display:flex;
+  gap:30px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+/* CARD */
+.offer-card{
+  background:linear-gradient(135deg,#1a1a1a,#000);
+  border:1px solid rgba(255,140,0,0.3);
+  padding:40px;
+  border-radius:15px;
+  width:280px;
+  transition:0.4s;
+  position:relative;
+  overflow:hidden;
+}
+
+/* GLOW HOVER 🔥 */
+.offer-card:hover{
+  transform:translateY(-10px) scale(1.05);
+  box-shadow:0 0 30px rgba(255,140,0,0.7);
+}
+
+/* PREMIUM CARD */
+.offer-card.premium{
+  border:2px solid gold;
+  box-shadow:0 0 20px gold;
+}
+
+.offer-card h3{
+  color:gold;
+  margin-bottom:10px;
+}
+
+.offer-card p{
+  color:#ccc;
+  margin-bottom:20px;
+}
+
+.offer-card h1{
+  font-size:40px;
+  margin-bottom:20px;
+  color:#ff8c00;
+}
+
+/* BUTTON */
+.offer-card button{
+  background:linear-gradient(45deg,#ff8c00,#ffd700);
+  color:black;
+  padding:10px 20px;
+  border:none;
+  cursor:pointer;
+  border-radius:5px;
+  transition:0.3s;
+}
+
+.offer-card button:hover{
+  transform:scale(1.1);
+}
+/* REVIEWS */
+.reviews{
+  padding:100px 10%;
+  background:#000;
+  text-align:center;
+}
+
+.reviews h2{
+  font-size:40px;
+  color:#ff8c00;
+  margin-bottom:50px;
+}
+
+.reviews-container{
+  display:flex;
+  gap:30px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+/* CARD */
+.review-card{
+  background:#111;
+  border:1px solid rgba(255,140,0,0.3);
+  padding:30px;
+  border-radius:15px;
+  width:300px;
+  transition:0.4s;
+  position:relative;
+}
+
+/* HOVER 🔥 */
+.review-card:hover{
+  transform:translateY(-10px);
+  box-shadow:0 0 25px rgba(255,140,0,0.6);
+}
+
+/* TEXT */
+.review-card p{
+  color:#ccc;
+  font-style:italic;
+  margin-bottom:20px;
+}
+
+.review-card h3{
+  color:gold;
+  margin-bottom:10px;
+}
+
+.review-card h4{
+  color:#fff;
+  font-size:16px;
+}
+/* LOGO + TEXT ALIGN */
+.logo-box{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+/* LOGO STYLE */
+.nav-logo{
+  width:50px;
+  height:50px;
+  object-fit:contain;
+  animation: logoFloat 3s infinite ease-in-out;
+  filter: drop-shadow(0 0 8px gold);
+}
+
+/* TEXT */
+.logo-box h2{
+  color:gold;
+  letter-spacing:1px;
+}
+
+/* FLOAT ANIMATION */
+@keyframes logoFloat{
+  0%{ transform:translateY(0px) scale(1); }
+  50%{ transform:translateY(-5px) scale(1.05); }
+  100%{ transform:translateY(0px) scale(1); }
+}
+.nav-logo::after{
+  content:"";
+  position:absolute;
+  width:60px;
+  height:60px;
+  background: radial-gradient(circle, rgba(255,140,0,0.6), transparent);
+  filter: blur(15px);
+  z-index:-1;
+  animation: fireGlow 2s infinite alternate;
+}
+nav{
+  align-items:center;
+}
+.video-container {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.video-container iframe {
+  width: 300px;
+  height: 500px; /* good for Shorts (vertical) */
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  transition: transform 0.3s ease;
+}
+
+.video-container iframe:hover {
+  transform: scale(1.05);
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+<div class="logo-box">
+  <img src="gymlogo.png" class="nav-logo">
+  <h2>GOKI FITNESS</h2>
+</div>
+<ul>
+<li onclick="scrollToSection('home')">Home</li>
+<li onclick="scrollToSection('gallery')">Gallery</li>
+<li onclick="scrollToSection('videos')">Videos</li>
+<li onclick="scrollToSection('contact')">Contact</li>
+</ul>
+</nav>
+  <!-- HERO -->
+<section class="hero" id="home">
+
+  <video autoplay muted loop>
+    <source src="gymvideo.mp4">
+  </video>
+
+  <img src="gymlogo.png" class="hero-logo">
+
+  <div class="circle"></div>
+  <div class="play-btn">▶</div>
+
+  <div class="hero-content">
+    <div class="about-hero">
+      <h2>About Us</h2>
+      <p>
+        Build strength. Gain confidence.  
+        Train with experts in a powerful environment.
+      </p>
+    </div>
+  </div>
+
+</section>
+<!-- STATS SECTION -->
+<section class="stats">
+  <h2>What We Achieved So Far</h2>
+
+  <div class="stats-container">
+
+    <div class="stat-box">
+      <h3>01</h3>
+      <p>Satisfied Clients</p>
+      <h1>4K+</h1>
+    </div>
+
+    <div class="stat-box">
+      <h3>02</h3>
+      <p>Certified Trainers</p>
+      <h1>≈10</h1>
+    </div>
+
+    <div class="stat-box">
+      <h3>03</h3>
+      <p>Number of Branches</p>
+      <h1>3</h1>
+    </div>
+
+    <div class="stat-box">
+      <h3>04</h3>
+      <p>Service Offered</p>
+      <h1>12+</h1>
+    </div>
+
+  </div>
+</section>
+<!-- SPECIAL OFFERS -->
+<section class="offers" id="offers">
+
+  <h2>🔥 Special Offers</h2>
+
+  <div class="offers-container">
+
+    <!-- CARD 1 -->
+    <div class="offer-card">
+      <h3>💪 Monthly Plan</h3>
+      <p>Access all equipment + basic training</p>
+      <h1>₹999</h1>
+      <button onclick="sendWhatsApp('Monthly Plan - ₹999')">Join Now</button>
+    </div>
+
+    <!-- CARD 2 -->
+    <div class="offer-card">
+      <h3>🔥 3 Months Plan</h3>
+      <p>Free diet chart + personal guidance</p>
+      <h1>₹2499</h1>
+      <button onclick="sendWhatsApp('3 Months Plan - ₹2499')">Join Now</button>
+    </div>
+
+    <!-- CARD 3 -->
+    <div class="offer-card premium">
+      <h3>🏆 Premium Plan</h3>
+      <p>Personal trainer + full support</p>
+      <h1>₹4999</h1>
+      <button onclick="sendWhatsApp('Premium Plan - ₹4999')">Join Now</button>
+    </div>
+
+  </div>
+
+</section>
+<!-- REVIEWS SECTION -->
+<section class="reviews" id="reviews">
+
+  <h2>💬 What Our Clients Say</h2>
+
+  <div class="reviews-container">
+
+    <!-- REVIEW 1 -->
+    <div class="review-card">
+      <p>"Amazing gym! Trainers are very supportive and I lost 8kg in 3 months 💪"</p>
+      <h3>⭐ ⭐ ⭐ ⭐ ⭐</h3>
+      <h4>- Rahul</h4>
+    </div>
+
+    <!-- REVIEW 2 -->
+    <div class="review-card">
+      <p>"Best fitness environment. Clean gym and great equipment 🔥"</p>
+      <h3>⭐ ⭐ ⭐ ⭐ ⭐</h3>
+      <h4>- Priya</h4>
+    </div>
+
+    <!-- REVIEW 3 -->
+    <div class="review-card">
+      <p>"Personal trainer helped me gain muscle fast. Worth every rupee 💯"</p>
+      <h3>⭐ ⭐ ⭐ ⭐ ⭐</h3>
+      <h4>- Karthik</h4>
+    </div>
+
+  </div>
+
+</section>
+
+
+<img src="gymlogo.png" class="hero-logo">
+
+<div class="circle"></div>
+<div class="play-btn">▶</div>
+
+<div class="hero-content">
+
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+<img src="gymimg1.jpg">
+<img src="gymimg2.jpg">
+<img src="gymimg3.jpg">
+<img src="gymimg4.jpg">
+<img src="gymimg5.jpg">
+</section>
+
+<!-- VIDEOS -->
+<div class="video-section">
+
+  <h2>Workout Videos</h2>
+
+  <div class="video-container">
+    <iframe 
+      src="https://www.youtube.com/embed/kjPSb9qvi4I" 
+      frameborder="0" 
+      allowfullscreen>
+    </iframe>
+
+    <iframe 
+      src="https://www.youtube.com/embed/u3BezC8ACWg" 
+      frameborder="0" 
+      allowfullscreen>
+    </iframe>
+  </div>
+
+</div>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+<h2>Contact Us</h2>
+
+<input type="text" placeholder="Name"><br>
+<input type="email" placeholder="Email"><br>
+<textarea placeholder="Message"></textarea><br>
+<button>Send</button>
+
+<div class="contact-details">
+<p>📍 Location: Your Gym Address</p>
+<p>📞 Phone: +91 9876543210</p>
+<p>📧 Email: gokifitness@gmail.com</p>
+</div>
+
+</section>
+
+<!-- JS -->
+<script>
+const btn=document.querySelector(".play-btn");
+const video=document.querySelector(".hero video");
+
+btn.onclick=()=>{
+if(video.paused){
+video.play();
+btn.innerHTML="❚❚";
+}else{
+video.pause();
+btn.innerHTML="▶";
+}
+};
+
+function scrollToSection(id){
+document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+const counters = document.querySelectorAll(".stat-box h1");
+
+counters.forEach(counter => {
+  let target = counter.innerText.replace(/\D/g,'');
+  let count = 0;
+
+  let update = () => {
+    let speed = target / 40;
+
+    if(count < target){
+      count += speed;
+      counter.innerText = Math.floor(count);
+      setTimeout(update, 40);
+    } else {
+      counter.innerText = counter.innerText; // keep original format
+    }
+  };
+
+  update(); // 🔥 IMPORTANT
+});
+function sendWhatsApp(plan){
+  let number = "919876543210"; // 🔥 change to your number
+
+  let message = "Hi! I want to join " + plan;
+
+  let url = "https://wa.me/" + number + "?text=" + encodeURIComponent(message);
+
+  window.open(url, "_blank");
+}
+let index = 0;
+const reviews = document.querySelectorAll(".review-card");
+
+setInterval(()=>{
+  reviews.forEach((card,i)=>{
+    card.style.display = "none";
+  });
+
+  reviews[index].style.display = "block";
+
+  index++;
+  if(index >= reviews.length) index = 0;
+
+}, 3000);
+
+</script>
+
+</body>
+</html>
